@@ -5,11 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Allow the GITHUB_TOKEN to deploy to Pages and prove provenance via OIDC.
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 # One in-flight deploy at a time; don't cancel a running one.
 concurrency:
@@ -24,6 +22,8 @@ jobs:
       # node + pnpm come from mise.toml, so versions never drift from local.
       - uses: jdx/mise-action@v5.3.0
       - run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm run format:check
       - name: Typecheck
         run: pnpm run typecheck
       - name: Test
@@ -32,8 +32,6 @@ jobs:
         run: pnpm run lint
       - name: Lint CSS
         run: pnpm run lint:css
-      - name: Check formatting
-        run: pnpm run format:check
       - name: Validate dataset
         run: pnpm run update-rankings
       - name: Build
@@ -44,6 +42,9 @@ jobs:
           path: ./dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:

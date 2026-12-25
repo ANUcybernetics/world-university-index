@@ -29,5 +29,3 @@ integrity-checks the dataset (CI runs it). The `ingest-*`, `ror-backfill` and
   origin as an argument; test them directly, not over HTTP.
 - `compressHTML: true` in `astro.config.ts` is deliberate: Astro 7's default
   drops the space between prose and inline links.
-- Scoped `<style>` blocks in `.astro` files aren't covered by stylelint (see
-  `stylelint.config.mjs`); formatting is oxfmt's.

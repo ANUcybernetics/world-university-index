@@ -91,23 +91,27 @@ const sourceGroups = groups
         publisher serves its tables behind access controls, the link points to the relevant ranking
         portal; granular figures and their sources are documented in the project repository.
       </p>
-      {sourceGroups.map((g) => <section class="source-group">
-        <h3 class="source-group__heading">
-          {g.label} <span class="source-group__count">{g.rankings.length} tables</span>
-        </h3>
-        <p class="source-group__blurb">{g.blurb}</p>
-        <ul class="sources">
-          {g.rankings.map((r) => <li>
-            <a href={indexHref(r.id)}>{r.scope ?? r.name}</a>{" "}
-            <span class="sources__meta">
-              {r.shortName} {r.edition}, published by{" "}
-              <a href={r.url} rel="external">
-                {r.publisher}
-              </a>
-            </span>
-          </li>)}
-        </ul>
-      </section>)}
+      {sourceGroups.map((g) => (
+        <section class="source-group">
+          <h3 class="source-group__heading">
+            {g.label} <span class="source-group__count">{g.rankings.length} tables</span>
+          </h3>
+          <p class="source-group__blurb">{g.blurb}</p>
+          <ul class="sources">
+            {g.rankings.map((r) => (
+              <li>
+                <a href={indexHref(r.id)}>{r.scope ?? r.name}</a>{" "}
+                <span class="sources__meta">
+                  {r.shortName} {r.edition}, published by{" "}
+                  <a href={r.url} rel="external">
+                    {r.publisher}
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <h2>Which institutions are listed</h2>
       <p>

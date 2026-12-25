@@ -1,9 +1,4 @@
 // Stylelint runs as a semantic CSS linter here; oxfmt owns formatting.
-//
-// Limitation: the bulk of component styling lives in scoped <style> blocks in
-// .astro files, which plain stylelint can't see without a customSyntax parser.
-// This config lints plain CSS under src/ (global tokens and base styles); the
-// scoped-style gap is accepted rather than wiring up postcss-html.
 export default {
   extends: ["stylelint-config-standard"],
   rules: {
@@ -14,9 +9,24 @@ export default {
     "custom-property-empty-line-before": null,
     "value-keyword-case": null,
     "import-notation": null,
+    // BEM-style names: badge__num, claims__list.
+    "selector-class-pattern": null,
     // oklch hues written unitless in the token file.
     "hue-degree-notation": null,
     // -webkit-text-size-adjust is genuinely needed to stop mobile reflow.
     "property-no-vendor-prefix": null,
   },
+  overrides: [
+    // Scoped <style> blocks in components, via postcss-html. :global() is not a
+    // pseudo-class stylelint knows, and oxfmt owns the blank lines here.
+    {
+      files: ["**/*.astro"],
+      customSyntax: "postcss-html",
+      rules: {
+        "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["global"] }],
+        "rule-empty-line-before": null,
+        "at-rule-empty-line-before": null,
+      },
+    },
+  ],
 };

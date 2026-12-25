@@ -3,7 +3,7 @@
    The register is that of the commercial ranking publishers the Index draws on:
    white ground, navy structure, one signal colour, a grotesque sans in two
    widths, and the table in front of everything. Component styling lives in
-   each component's scoped <style> block; those rules are unlayered and so win
+   each component's scoped style block; those rules are unlayered and so win
    over anything here. */
 
 @layer reset, base;

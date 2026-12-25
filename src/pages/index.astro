@@ -453,7 +453,7 @@ const sourceLabel = (r: { shortName: string; edition: string }) => `${r.shortNam
       font-size: 0.875rem;
     }
 
-    @media (max-width: 40rem) {
+    @media (width <= 40rem) {
       .segmented {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));

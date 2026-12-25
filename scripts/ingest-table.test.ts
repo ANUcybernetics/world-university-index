@@ -119,7 +119,7 @@ describe("ingestTable", () => {
       50,
     );
     expect(data.rankings.map((r) => r.id)).toContain("test-2026");
-    expect(data.universities[0]!.ranks["test-2026"]).toBe(7);
+    expect(data.universities[0].ranks["test-2026"]).toBe(7);
     expect(result.matched).toEqual([
       { name: "University of New South Wales", rank: 7, via: "name" },
     ]);
@@ -136,7 +136,7 @@ describe("ingestTable", () => {
       fakeRor({}),
       50,
     );
-    expect(data.universities[1]!.ranks["test-2026"]).toBe(401);
+    expect(data.universities[1].ranks["test-2026"]).toBe(401);
   });
 
   it("admits an unmatched row inside the bar, named and placed by ROR", async () => {

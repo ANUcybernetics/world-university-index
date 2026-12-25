@@ -136,8 +136,11 @@ export function isOverall(ranking: RankingMeta): boolean {
   return (ranking.category ?? "overall") === "overall";
 }
 
+const NAMED_REGIONS = ["australia", "usa", "uk", "europe", "asia"] as const;
+type NamedRegion = (typeof NAMED_REGIONS)[number];
+
 /** A geographic grouping used by the index page's region filter buttons. */
-export type Region = "australia" | "usa" | "uk" | "europe" | "asia" | "other";
+export type Region = NamedRegion | "other";
 
 /**
  * Countries that make up each filterable region. The UK is deliberately kept
@@ -147,7 +150,7 @@ export type Region = "australia" | "usa" | "uk" | "europe" | "asia" | "other";
  * Zealand, the Middle East, Latin America) falls through to "other" and stays
  * reachable via the "All" button or the search box.
  */
-const REGION_COUNTRIES: Record<Exclude<Region, "other">, readonly string[]> = {
+const REGION_COUNTRIES: Record<NamedRegion, readonly string[]> = {
   australia: ["Australia"],
   usa: ["United States"],
   uk: ["United Kingdom"],
@@ -196,10 +199,7 @@ const REGION_COUNTRIES: Record<Exclude<Region, "other">, readonly string[]> = {
 
 /** The region a country belongs to for the index page's filter buttons. */
 export function regionOf(country: string): Region {
-  for (const [region, countries] of Object.entries(REGION_COUNTRIES)) {
-    if (countries.includes(country)) return region as Region;
-  }
-  return "other";
+  return NAMED_REGIONS.find((region) => REGION_COUNTRIES[region].includes(country)) ?? "other";
 }
 
 /** Region filter buttons for the index page, in display order. */
@@ -249,7 +249,7 @@ export function bestRank(uni: University, rankings: readonly RankingMeta[]): Bes
 export function rankProfile(uni: University, rankings: readonly RankingMeta[]): BestRank[] {
   return rankings
     .filter((ranking) => uni.ranks[ranking.id] !== undefined)
-    .map((ranking) => ({ ranking, rank: uni.ranks[ranking.id]! }))
+    .map((ranking) => ({ ranking, rank: uni.ranks[ranking.id] }))
     .toSorted((a, b) => a.rank - b.rank);
 }
 

@@ -51,9 +51,9 @@ export function parseRows(htmlText: string): UnitRow[] {
     if (rank === null || link === null || sub === null) continue;
     rows.push({
       rank: Number(rank[1]),
-      institutionSlug: link[1]!,
-      institution: strip(link[2]!),
-      unit: strip(sub[1]!),
+      institutionSlug: link[1],
+      institution: strip(link[2]),
+      unit: strip(sub[1]),
     });
   }
   return rows;

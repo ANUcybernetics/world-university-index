@@ -102,8 +102,8 @@ describe("citations payload", () => {
   it("publishes every claim verbatim", () => {
     expect(payload.count).toBe(citations.length);
     for (const [n, c] of payload.citations.entries()) {
-      expect(c.quote).toBe(citations[n]!.quote);
-      expect(c.url).toBe(citations[n]!.url);
+      expect(c.quote).toBe(citations[n].quote);
+      expect(c.url).toBe(citations[n].url);
     }
   });
 

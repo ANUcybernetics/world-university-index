@@ -74,9 +74,9 @@ async function fetchTable(table: string): Promise<Row[]> {
     },
   });
   if (!res.ok) throw new Error(`${table}: HTTP ${res.status}`);
-  const body = (await res.json()) as {
+  const body: {
     data?: { rank?: string; name: string; location?: string }[];
-  };
+  } = await res.json();
   const rows: Row[] = [];
   for (const r of body.data ?? []) {
     const rank = lowerBound(r.rank ?? "");
@@ -93,9 +93,9 @@ async function rorFor(name: string): Promise<string | null> {
     { headers: { "user-agent": "world-university-index (https://github.com/ANUcybernetics)" } },
   );
   if (!res.ok) return null;
-  const body = (await res.json()) as {
+  const body: {
     items?: { chosen?: boolean; organization: { id: string } }[];
-  };
+  } = await res.json();
   const chosen = body.items?.find((i) => i.chosen === true);
   return chosen?.organization.id ?? null;
 }

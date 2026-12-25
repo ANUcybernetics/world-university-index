@@ -66,7 +66,7 @@ async function lookup(name: string): Promise<RorMatch | null> {
     headers: { "user-agent": "world-university-index (https://github.com/ANUcybernetics)" },
   });
   if (!res.ok) return null;
-  const body = (await res.json()) as {
+  const body: {
     items?: {
       chosen?: boolean;
       score?: number;
@@ -76,7 +76,7 @@ async function lookup(name: string): Promise<RorMatch | null> {
         locations?: { geonames_details?: { country_name?: string } }[];
       };
     }[];
-  };
+  } = await res.json();
   const top = body.items?.[0];
   if (top === undefined) return null;
   const org = top.organization;
@@ -109,11 +109,11 @@ async function resolveId(id: string): Promise<RorMatch | null> {
     headers: { "user-agent": "world-university-index (https://github.com/ANUcybernetics)" },
   });
   if (!res.ok) return null;
-  const org = (await res.json()) as {
+  const org: {
     id: string;
     names: { value: string; types?: string[] }[];
     locations?: { geonames_details?: { country_name?: string } }[];
-  };
+  } = await res.json();
   return {
     id: org.id,
     name: org.names.find((n) => n.types?.includes("ror_display"))?.value ?? "",

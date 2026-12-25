@@ -81,16 +81,16 @@ describe("applyRows", () => {
     const { matched, unmatched } = applyRows(data, "grsssd-sport-2025", parseRows(FIXTURE));
     expect(matched).toHaveLength(1);
     expect(unmatched.map((u: UnitRow) => u.institution)).toEqual(["University of Copenhagen"]);
-    const deakin = data.universities[0]!;
+    const deakin = data.universities[0];
     expect(deakin.ranks["grsssd-sport-2025"]).toBe(1);
     expect(deakin.units?.["grsssd-sport-2025"]).toBe("School of Exercise and Nutrition Sciences");
   });
 
   it("leaves units already recorded for other tables alone", () => {
     const data = fixtureDataset();
-    data.universities[0]!.units = { "grsssd-sport-2024": "An Earlier School" };
+    data.universities[0].units = { "grsssd-sport-2024": "An Earlier School" };
     applyRows(data, "grsssd-sport-2025", parseRows(FIXTURE));
-    expect(data.universities[0]!.units).toEqual({
+    expect(data.universities[0].units).toEqual({
       "grsssd-sport-2024": "An Earlier School",
       "grsssd-sport-2025": "School of Exercise and Nutrition Sciences",
     });

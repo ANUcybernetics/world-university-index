@@ -5,8 +5,10 @@
     "suspicious": "error",
     "perf": "error"
   },
-  "plugins": ["typescript", "import", "unicorn"],
+  "plugins": ["typescript", "import", "unicorn", "oxc"],
+  "options": { "typeAware": true },
   "rules": {
+    "oxc/no-map-spread": "off",
     "eqeqeq": "error",
     "import/no-unassigned-import": "off"
   },

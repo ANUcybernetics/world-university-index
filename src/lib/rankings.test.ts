@@ -153,7 +153,7 @@ describe("rankProfile", () => {
     };
     const profile = rankProfile(uni, TEST_RANKINGS);
     expect(profile).toHaveLength(1);
-    expect(profile[0]!.ranking.id).toBe("alpha");
+    expect(profile[0].ranking.id).toBe("alpha");
   });
 });
 

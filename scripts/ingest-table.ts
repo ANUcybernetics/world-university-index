@@ -246,9 +246,10 @@ async function get(url: string): Promise<unknown> {
 /** The live ROR API, with an on-disk cache shared across runs. */
 export function liveRor(cachePath = CACHE_PATH): Ror & { save(): void } {
   const cache: Record<string, unknown> = existsSync(cachePath)
-    ? (JSON.parse(readFileSync(cachePath, "utf8")) as Record<string, unknown>)
+    ? JSON.parse(readFileSync(cachePath, "utf8"))
     : {};
   async function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- each key always goes with the same `load`
     if (key in cache) return cache[key] as T;
     const value = await load();
     cache[key] = value;
@@ -257,6 +258,7 @@ export function liveRor(cachePath = CACHE_PATH): Ror & { save(): void } {
   return {
     affiliation: (name) =>
       cached(`affiliation:${name}`, async () => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the parts of ROR's v2 response used here
         const body = (await get(`${ENDPOINT}?affiliation=${encodeURIComponent(name)}`)) as {
           items?: { chosen?: boolean; organization: Parameters<typeof orgFromRor>[0] }[];
         } | null;
@@ -267,6 +269,7 @@ export function liveRor(cachePath = CACHE_PATH): Ror & { save(): void } {
       }),
     record: (id) =>
       cached(`record:${id}`, async () => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the parts of ROR's v2 response used here
         const body = (await get(id.replace("https://ror.org/", `${ENDPOINT}/`))) as
           | Parameters<typeof orgFromRor>[0]
           | null;
@@ -448,7 +451,7 @@ async function main(argv: string[]): Promise<void> {
 
   const data = datasetSchema.parse(JSON.parse(readFileSync(DATA_PATH, "utf8")));
   const ror = liveRor();
-  const overrides = JSON.parse(readFileSync(OVERRIDES_PATH, "utf8")) as Record<string, string>;
+  const overrides: Record<string, string> = JSON.parse(readFileSync(OVERRIDES_PATH, "utf8"));
   try {
     for (const file of files) {
       const table = tableFileSchema.parse(JSON.parse(readFileSync(file, "utf8")));

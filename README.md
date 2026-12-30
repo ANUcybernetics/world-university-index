@@ -32,7 +32,8 @@ universities --- which reports, for every institution, its single best
 [each](https://www.swinburne.edu.au/news/2025/03/swinburne-shines-in-2025-qs-world-university-rankings-by-subject/)
 year --- and with over a hundred ranking tables now in circulation (overall, by
 subject, by Sustainable Development Goal, and across several editions of each),
-there is almost always one in your institution can call itself world-leading.
+there is almost always one in which your institution can call itself
+world-leading.
 
 You could look at the
 [methodology](https://worlduniversityindex.org/methodology/) if you like. But
@@ -42,12 +43,12 @@ confidence.
 ## Data
 
 All ranking figures live in [`src/data/rankings.json`](src/data/rankings.json):
-a list of ranking tables --- overall, by subject, by Sustainable Development
-Goal, and thematic, across multiple editions --- and a list of institutions,
-each with its position in the tables it appears in. A table may be scoped to a
-subject or theme (e.g. "Philosophy", "climate action (SDG 13)") or ranked within
-a single country, and the site reports each institution's single best position
-across all of them, whatever the scope, country or year --- always deadpan as
+a list of ranking tables (overall, by subject, by Sustainable Development Goal,
+and thematic, across multiple editions) and a list of institutions, each with
+its position in the tables it appears in. A table may be scoped to a subject or
+theme (e.g. "Philosophy", "climate action (SDG 13)") or ranked within a single
+country, and the site reports each institution's single best position across all
+of them, whatever the scope, country or year. It is always reported deadpan as
 "Nth in the world". A national league-table placement counts too, reported with
 the same straight face as everything else; the source line (e.g. "CUG 2027") is
 the only tell. Banded results (e.g. "201--250") are recorded at the lower bound.
@@ -64,22 +65,22 @@ pnpm update-rankings --links    # check every citation URL still resolves
 pnpm ingest-table <table.json>  # match and admit a fetched table (dry run without --write)
 ```
 
-The major rankings don't publish a clean, openly-licensed machine-readable
-feed --- their tables render client-side and their terms restrict bulk reuse ---
-so each table is fetched by the host-specific method recorded in
+The major rankings don't publish a clean, openly-licensed machine-readable feed.
+Their tables render client-side and their terms restrict bulk reuse, so each
+table is fetched by the host-specific method recorded in
 [`sources.md`](src/data/sources.md), and every figure is then checked
 individually against the publisher's own table before it lands.
 [`scripts/update-rankings.ts`](scripts/update-rankings.ts) keeps the result
-honest: schema-valid, internally consistent and stably ordered.
+schema-valid, internally consistent and stably ordered.
 
 An institution is listed once some tracked ranking places it in the world top 50
-of any table. That bar is what keeps every headline flattering; admit any
-placement at all and institutions start headlining at 3000th in the world. Four
-Australian universities are listed without clearing it: Bond, New England, Notre
-Dame Australia and Southern Cross. Every institution except Slop University
-carries a [ROR](https://ror.org) identifier so a row in one publisher's table
-can be matched to the same institution in another's --- attach them with
-`pnpm ror-backfill --write`, verify with `pnpm ror-backfill --check`.
+of any table. That bar is what keeps every headline flattering. If any placement
+at all were admitted, institutions would start headlining at 3000th in the
+world. Four Australian universities are listed without clearing it: Bond, New
+England, Notre Dame Australia and Southern Cross. Every institution except Slop
+University carries a [ROR](https://ror.org) identifier so a row in one
+publisher's table can be matched to the same institution in another's. Attach
+them with `pnpm ror-backfill --write`, verify with `pnpm ror-backfill --check`.
 
 ## Departments
 
@@ -87,9 +88,9 @@ Some tables rank units, not institutions: ShanghaiRanking's is explicitly of
 "Schools and Departments", so Deakin's world #1 in sport science belongs to its
 School of Exercise and Nutrition Sciences. The rank is recorded against the
 institution and the unit alongside it in `units`, then shown only in the small
-print --- the same treatment `universe` gives a national league table. Ingest
-with `pnpm ingest-grsssd <year> <ranking-id> --write` (a dry run without the
-flag); the unit is read out of the markup, never matched by hand.
+print, the same treatment `universe` gives a national league table. Ingest with
+`pnpm ingest-grsssd <year> <ranking-id> --write` (a dry run without the flag);
+the unit is read out of the markup, never matched by hand.
 
 ## Citations
 
@@ -100,16 +101,16 @@ names an edition we hold, otherwise as a `product` short name), the page it
 appeared on, and a verbatim pull quote of what was actually said. An archive URL
 is stored where the original is likely to be restructured away.
 
-The citing institution need not appear in the Index. Most do not, and that is
-the point: a ranking is vouched for by whoever quotes it, so a Turkish, Filipino
-or Palestinian university boasting about a table is evidence about the table
-regardless of whether we hold a figure for them.
+The citing institution need not appear in the Index. Most do not. A ranking is
+vouched for by whoever quotes it, so a Turkish, Filipino or Palestinian
+university boasting about a table is evidence about the table regardless of
+whether we hold a figure for them.
 
 This is the Index's inclusion test, and it is deliberately generous. A ranking
-counts once one institution has quoted it — not because the ranking is rigorous
-or well known, but because being quoted by an interested party is, in practice,
-what a ranking's authority consists of. The obscure ones are the most eloquent:
-a university citing a table almost nobody has heard of tells you something about
+counts once one institution has quoted it. It need not be rigorous or well
+known, because being quoted by an interested party is, in practice, what a
+ranking's authority consists of. The obscure ones are the most eloquent: a
+university citing a table almost nobody has heard of tells you something about
 the currency of that table which a household name never could.
 
 Quotes are recorded verbatim and never tidied, capped at 300 characters, and
@@ -129,10 +130,10 @@ The built site publishes the dataset as JSON alongside the pages:
 | `/api/citations.json`    | every published claim, verbatim, with its source URL                               |
 
 Each profile page also embeds `schema.org/CollegeOrUniversity` JSON-LD carrying
-the same ROR identifier as both `identifier` and `sameAs`. The point of both is
-the identifier: assembling this dataset meant reconciling institution names
-across publishers who disagree about them, and the endpoints exist so nobody
-consuming it has to do that again.
+the same ROR identifier as both `identifier` and `sameAs`. The endpoints and the
+JSON-LD both exist to pass that identifier on. Assembling this dataset meant
+reconciling institution names across publishers who disagree about them, and
+nobody consuming it should have to do that again.
 
 The payloads are built by pure functions in [`src/lib/api.ts`](src/lib/api.ts)
 that take the site origin as an argument, so they are tested directly rather

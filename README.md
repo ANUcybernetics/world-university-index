@@ -61,7 +61,7 @@ pnpm update-rankings            # validate + integrity-check + report
 pnpm update-rankings --write    # also rewrite the file, normalised and sorted
 pnpm update-rankings --sources  # where each ranking is published
 pnpm update-rankings --links    # check every citation URL still resolves
-pnpm ingest-table <table.json>  # add a fetched table: match, admit, report
+pnpm ingest-table <table.json>  # match and admit a fetched table (dry run without --write)
 ```
 
 The major rankings don't publish a clean, openly-licensed machine-readable
@@ -74,10 +74,12 @@ honest: schema-valid, internally consistent and stably ordered.
 
 An institution is listed once some tracked ranking places it in the world top 50
 of any table. That bar is what keeps every headline flattering; admit any
-placement at all and institutions start headlining at 3000th in the world. Each
-one carries a [ROR](https://ror.org) identifier so a row in one publisher's
-table can be matched to the same institution in another's --- attach them with
-`pnpm ror-backfill`, verify with `pnpm ror-backfill --check`.
+placement at all and institutions start headlining at 3000th in the world. Four
+Australian universities are listed without clearing it: Bond, New England, Notre
+Dame Australia and Southern Cross. Every institution except Slop University
+carries a [ROR](https://ror.org) identifier so a row in one publisher's table
+can be matched to the same institution in another's --- attach them with
+`pnpm ror-backfill --write`, verify with `pnpm ror-backfill --check`.
 
 ## Departments
 
@@ -86,8 +88,8 @@ Some tables rank units, not institutions: ShanghaiRanking's is explicitly of
 School of Exercise and Nutrition Sciences. The rank is recorded against the
 institution and the unit alongside it in `units`, then shown only in the small
 print --- the same treatment `universe` gives a national league table. Ingest
-with `pnpm ingest-grsssd <year> <ranking-id>`; the unit is read out of the
-markup, never matched by hand.
+with `pnpm ingest-grsssd <year> <ranking-id> --write` (a dry run without the
+flag); the unit is read out of the markup, never matched by hand.
 
 ## Citations
 
@@ -154,4 +156,4 @@ A Cybernetic Studio project by Ben Swift at the ANU School of Cybernetics.
 
 ## Licence
 
-MIT
+[MIT](LICENSE)

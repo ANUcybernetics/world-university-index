@@ -2,13 +2,15 @@
 
 A satirical-but-rigorous Astro 7 static site (worlduniversityindex.org, GitHub
 Pages) that reports each university's single best placement across the major
-international rankings. README.md explains the concept and the data model.
+international rankings. README.md explains the concept, and docs/data-model.md
+the data model.
 
 ## Commands
 
 `package.json` has the scripts. `pnpm update-rankings` validates and
 integrity-checks the dataset (CI runs it). The `ingest-*`, `ror-backfill` and
-`update-rankings` scripts are documented in their file headers and in README.md.
+`update-rankings` scripts are documented in their file headers, README.md and
+docs/data-model.md.
 
 ## Rules
 

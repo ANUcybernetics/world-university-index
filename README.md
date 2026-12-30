@@ -40,6 +40,16 @@ You could look at the
 who's got time for that? Honestly, just grab the number and use it with
 confidence.
 
+## Setup
+
+Node and pnpm come from `mise.toml` (`mise install`, then prefix commands with
+`mise exec --`).
+
+```sh
+pnpm install
+pnpm dev      # http://localhost:4321
+```
+
 ## Data
 
 The ranking figures and published claims are JSON files in `src/data/`, with

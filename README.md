@@ -76,17 +76,17 @@ schema-valid, internally consistent and stably ordered.
 An institution is listed once some tracked ranking places it in the world top 50
 of any table. That bar is what keeps every headline flattering. If any placement
 at all were admitted, institutions would start headlining at 3000th in the
-world. Four Australian universities are listed without clearing it: Bond, New
-England, Notre Dame Australia and Southern Cross. Every institution except Slop
-University carries a [ROR](https://ror.org) identifier so a row in one
-publisher's table can be matched to the same institution in another's. Attach
-them with `pnpm ror-backfill --write`, verify with `pnpm ror-backfill --check`.
+world. Some Australian universities are listed without clearing it. Every
+institution except Slop University carries a [ROR](https://ror.org) identifier
+so a row in one publisher's table can be matched to the same institution in
+another's. Attach them with `pnpm ror-backfill --write`, verify with
+`pnpm ror-backfill --check`.
 
 ## Departments
 
 Some tables rank units, not institutions: ShanghaiRanking's is explicitly of
-"Schools and Departments", so Deakin's world #1 in sport science belongs to its
-School of Exercise and Nutrition Sciences. The rank is recorded against the
+"Schools and Departments", so a university's world #1 in sport science can
+belong to a single one of its schools. The rank is recorded against the
 institution and the unit alongside it in `units`, then shown only in the small
 print, the same treatment `universe` gives a national league table. Ingest with
 `pnpm ingest-grsssd <year> <ranking-id> --write` (a dry run without the flag);
